@@ -87,7 +87,7 @@
   .hero { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
   .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%); opacity: .5; }
   .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding: 96px 0 110px; }
-  .hero h1 { font-size: clamp(52px, 7.4vw, 96px); font-weight: 800; margin: 18px 0 22px; }
+  .hero h1 { font-size: clamp(52px, 7.4vw, 96px); font-weight: 800; margin: 0 0 22px; }
   .hero h1 span { color: var(--orange); }
   .hero p.lead { font-size: 20px; color: #b9c1c9; max-width: 540px; margin: 0 0 34px; }
   .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -118,23 +118,41 @@
   .strip-track span::after { content: "✦"; font-size: 14px; opacity: .7; }
   @keyframes slide { to { transform: translateX(-50%); } }
 
-  /* Scroll-played video */
+  /* Looping shop video (fits phones, tablets and computers) */
   .scrolly { padding: 0; background: var(--ink); position: relative; }
-  .scrolly-sticky { position: relative; height: min(82vh, 780px); min-height: 460px; overflow: hidden; }
-  .scrolly video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .scrolly-sticky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17,22,27,.85) 0%, transparent 45%), linear-gradient(180deg, rgba(17,22,27,.6) 0%, transparent 25%); pointer-events: none; }
-  .scrolly-top { position: absolute; z-index: 2; top: 34px; left: 0; right: 0; color: #fff; }
-  .scrolly-top h2 { font-size: clamp(32px, 4.4vw, 56px); font-weight: 800; margin-top: 10px; }
-  .scrolly-caps { position: absolute; z-index: 2; left: 0; right: 0; bottom: 70px; color: #fff; }
+  /* Computers & tablets: wide, cinematic; never taller than the screen */
+  .scrolly-sticky { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - var(--hh)); max-height: calc(100svh - var(--hh)); min-height: 420px; overflow: hidden; }
+  .scrolly video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: var(--ink); }
+  .scrolly-sticky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20,40,35,.88) 0%, transparent 45%), linear-gradient(180deg, rgba(20,40,35,.65) 0%, transparent 28%); pointer-events: none; }
+  .scrolly-top { position: absolute; z-index: 2; top: clamp(20px, 4vw, 40px); left: 0; right: 0; color: #fff; }
+  .scrolly-top h2 { font-size: clamp(30px, 4.4vw, 56px); font-weight: 800; margin-top: 10px; }
+  .scrolly-caps { position: absolute; z-index: 2; left: 0; right: 0; bottom: clamp(28px, 5vw, 64px); color: #fff; }
   .scrolly-caps .wrap { position: relative; min-height: 120px; }
   .cap { position: absolute; left: 0; bottom: 0; max-width: 560px; opacity: 0; transform: translateY(20px); transition: opacity .5s, transform .5s; }
   .cap.on { opacity: 1; transform: none; }
-  .cap b { font-family: var(--head); font-weight: 800; font-size: clamp(30px, 4vw, 48px); text-transform: uppercase; display: block; line-height: 1; margin-bottom: 8px; }
+  .cap b { font-family: var(--head); font-weight: 800; font-size: clamp(26px, 4vw, 48px); display: block; line-height: 1.05; margin-bottom: 8px; }
   .cap b span { color: var(--orange); }
-  .cap p { margin: 0; color: #cfd5db; font-size: 18px; }
+  .cap p { margin: 0; color: #d6e2dd; font-size: clamp(15px, 1.5vw, 18px); }
   .scrolly-bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,.12); }
   .scrolly-bar i { display: block; height: 100%; width: 0; background: var(--orange); }
-  .scroll-hint { position: absolute; z-index: 2; right: 28px; bottom: 30px; color: #cfd5db; font-family: var(--head); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; transition: opacity .4s; }
+
+  /* Phones (portrait): stack title, full uncropped video, then captions */
+  @media (max-width: 700px) {
+    .scrolly-sticky { aspect-ratio: auto; max-height: none; min-height: 0; display: flex; flex-direction: column; }
+    .scrolly-sticky::after { display: none; }
+    .scrolly-top { position: static; order: 1; padding: 44px 0 22px; }
+    .scrolly video { position: relative; inset: auto; order: 2; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .scrolly-bar { position: relative; order: 3; }
+    .scrolly-caps { position: static; order: 4; padding: 26px 0 40px; }
+    .scrolly-caps .wrap { min-height: 112px; }
+    .cap { right: 0; }
+  }
+  /* Phones turned sideways: fill the screen */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .scrolly-sticky { aspect-ratio: auto; height: calc(100svh - var(--hh)); min-height: 280px; max-height: none; }
+    .scrolly-top h2 { font-size: 26px; }
+    .cap p { display: none; }
+  }
 
   /* Sections */
   section { padding: 104px 0; scroll-margin-top: var(--hh); }
@@ -305,7 +323,6 @@
   .scrolly-bar i { background: var(--gold); }
   .cap b { text-transform: none; letter-spacing: -0.02em; }
   .cap b span { color: var(--gold); }
-  .scroll-hint { text-transform: none; letter-spacing: 0; }
 
   footer h4 { text-transform: none; letter-spacing: 0; }
   footer a:hover { color: var(--gold); }
@@ -342,10 +359,17 @@
     .loc-info h2 { font-size: 42px; }
     .foot-grid { grid-template-columns: 1fr; }
     footer { margin-top: 76px; }
-    .scroll-hint { display: none; }
     .call-bar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; }
     .call-bar a { padding: 18px; text-align: center; font-family: var(--head); font-weight: 700; text-decoration: none; color: #fff; background: var(--ink); }
     .call-bar a:first-child { background: var(--orange); }
+  }
+  /* Short sideways screens (phones in landscape): compact header */
+  @media (orientation: landscape) and (max-height: 520px) {
+    :root { --hh: 76px; }
+    .logo-mark { width: 52px; height: 52px; box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--orange); }
+    .logo-mark svg { width: 28px; height: 28px; }
+    .logo-text { font-size: 32px; }
+    .logo-text small { font-size: 12px; margin-top: 2px; }
   }
 </style>
 </head>
@@ -401,7 +425,6 @@
   <section class="hero" style="padding:0">
     <div class="wrap">
       <div>
-        <span class="eyebrow">Northeast DC Auto Repair</span>
         <h1>Smart repairs.<br><span>Straight answers.</span></h1>
         <p class="lead">From oil changes to engine diagnostics, Smart Auto Repair keeps your car safe and running right, with clear estimates and no work done until you approve it.</p>
         <div class="hero-ctas">
