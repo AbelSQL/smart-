@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Auto Repair | Car Repair in Northeast Washington, DC</title>
+<meta name="description" content="Smart Auto Repair at 2615 Evarts St NE, Washington, DC 20018. Brakes, oil changes, engine diagnostics, tires, AC and more for all makes and models.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "name": "Smart Auto Repair",
+  "telephone": "+1-202-555-0100",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2615 Evarts St NE",
+    "addressLocality": "Washington",
+    "addressRegion": "DC",
+    "postalCode": "20018",
+    "addressCountry": "US"
+  },
+  "openingHours": ["Mo-Fr 08:00-18:00", "Sa 09:00-15:00"]
+}
+</script>
+
+<style>
+  :root {
+    --ink: #1E3932;
+    --ink-2: #24463c;
+    --ink-3: #2d5348;
+    --paper: #F2F0EB;
+    --paper-2: #D4E9E2;
+    --orange: #00754A;
+    --gold: #CBA258;
+    --orange-dark: #006241;
+    --text: rgba(0,0,0,.87);
+    --muted: #5c6b66;
+    --line: rgba(255,255,255,.12);
+    --radius: 12px;
+    --hh: 136px;   /* header height */
+    --max: 1180px;
+    --head: "Figtree", system-ui, sans-serif;
+    --body: "Figtree", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--body); font-size: 17px; line-height: 1.6; color: var(--text); background: var(--paper); }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--head); text-transform: uppercase; line-height: 1; margin: 0; letter-spacing: .01em; }
+  .wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
+  .eyebrow { font-family: var(--head); font-weight: 700; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); display: inline-flex; align-items: center; gap: 10px; }
+  .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--orange); }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--head); font-weight: 700; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 14px 26px; border-radius: var(--radius); border: 2px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-primary:hover { background: var(--orange-dark); }
+  .btn-ghost { border-color: rgba(255,255,255,.35); color: #fff; }
+  .btn-ghost:hover { border-color: #fff; }
+  .btn svg { width: 20px; height: 20px; }
+
+  /* Top bar + header */
+  .topbar { background: var(--orange); color: #fff; font-size: 14px; font-weight: 600; }
+  .topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; flex-wrap: wrap; }
+  .topbar a { text-decoration: none; }
+  header.site { background: var(--ink); color: #fff; position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; height: var(--hh); }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-mark { width: 44px; height: 44px; background: var(--orange); border-radius: var(--radius); display: grid; place-items: center; }
+  .logo-mark svg { width: 26px; height: 26px; }
+  .logo-text { font-family: var(--head); font-weight: 800; font-size: 28px; text-transform: uppercase; line-height: .9; }
+  .logo-text small { display: block; font-size: 13px; font-weight: 600; letter-spacing: .28em; color: #9aa4ae; }
+  nav.main { display: flex; align-items: center; gap: 30px; }
+  nav.main a { font-family: var(--head); font-weight: 600; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: #cfd5db; transition: color .2s; }
+  nav.main a:hover { color: #fff; }
+  nav.main .btn { color: #fff; padding: 10px 20px; font-size: 17px; }
+  .menu-toggle { display: none; background: none; border: 0; color: #fff; padding: 8px; cursor: pointer; }
+  .menu-toggle svg { width: 30px; height: 30px; }
+
+  /* Hero */
+  .hero { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%); opacity: .5; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding: 96px 0 110px; }
+  .hero h1 { font-size: clamp(52px, 7.4vw, 96px); font-weight: 800; margin: 18px 0 22px; }
+  .hero h1 span { color: var(--orange); }
+  .hero p.lead { font-size: 20px; color: #b9c1c9; max-width: 540px; margin: 0 0 34px; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-meta { display: flex; gap: 28px; margin-top: 42px; padding-top: 28px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+  .hero-meta div { display: flex; align-items: center; gap: 10px; color: #cfd5db; font-weight: 500; }
+  .hero-meta svg { width: 22px; height: 22px; color: var(--orange); flex: none; }
+
+  /* Repair-order card */
+  .ticket { background: var(--paper); color: var(--text); border-radius: 10px; padding: 28px; box-shadow: 0 30px 60px rgba(0,0,0,.45); transform: rotate(1.5deg); position: relative; }
+  .ticket::before { content: ""; position: absolute; top: -10px; left: 50%; width: 90px; height: 20px; translate: -50% 0; background: #c9c2b0; border-radius: 4px; }
+  .ticket-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px dashed #cbc4b3; padding-bottom: 14px; margin-bottom: 16px; }
+  .ticket-head h3 { font-size: 26px; }
+  .ticket-head span { font-family: var(--head); font-weight: 700; color: var(--muted); letter-spacing: .08em; }
+  .ticket ul { list-style: none; margin: 0; padding: 0; }
+  .ticket li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #ddd6c6; font-weight: 500; }
+  .ticket li:last-child { border-bottom: 0; }
+  .check { width: 24px; height: 24px; border-radius: 50%; background: #1f9d55; color: #fff; display: grid; place-items: center; flex: none; }
+  .check svg { width: 14px; height: 14px; }
+  .check.pending { background: transparent; border: 2px solid var(--orange); }
+  .ticket li em { margin-left: auto; font-style: normal; font-size: 14px; color: var(--muted); }
+  .ticket-foot { margin-top: 18px; background: var(--ink); color: #fff; border-radius: var(--radius); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-family: var(--head); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .ticket-foot b { color: var(--orange); }
+
+  /* Strip */
+  .strip { background: var(--orange); color: #fff; overflow: hidden; }
+  .strip-track { display: flex; gap: 48px; padding: 16px 0; white-space: nowrap; animation: slide 32s linear infinite; width: max-content; }
+  .strip-track span { font-family: var(--head); font-weight: 700; font-size: 22px; text-transform: uppercase; letter-spacing: .08em; display: inline-flex; align-items: center; gap: 48px; }
+  .strip-track span::after { content: "✦"; font-size: 14px; opacity: .7; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Scroll-played video */
+  .scrolly { padding: 0; background: var(--ink); position: relative; }
+  .scrolly-sticky { position: relative; height: min(82vh, 780px); min-height: 460px; overflow: hidden; }
+  .scrolly video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scrolly-sticky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(17,22,27,.85) 0%, transparent 45%), linear-gradient(180deg, rgba(17,22,27,.6) 0%, transparent 25%); pointer-events: none; }
+  .scrolly-top { position: absolute; z-index: 2; top: 34px; left: 0; right: 0; color: #fff; }
+  .scrolly-top h2 { font-size: clamp(32px, 4.4vw, 56px); font-weight: 800; margin-top: 10px; }
+  .scrolly-caps { position: absolute; z-index: 2; left: 0; right: 0; bottom: 70px; color: #fff; }
+  .scrolly-caps .wrap { position: relative; min-height: 120px; }
+  .cap { position: absolute; left: 0; bottom: 0; max-width: 560px; opacity: 0; transform: translateY(20px); transition: opacity .5s, transform .5s; }
+  .cap.on { opacity: 1; transform: none; }
+  .cap b { font-family: var(--head); font-weight: 800; font-size: clamp(30px, 4vw, 48px); text-transform: uppercase; display: block; line-height: 1; margin-bottom: 8px; }
+  .cap b span { color: var(--orange); }
+  .cap p { margin: 0; color: #cfd5db; font-size: 18px; }
+  .scrolly-bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,.12); }
+  .scrolly-bar i { display: block; height: 100%; width: 0; background: var(--orange); }
+  .scroll-hint { position: absolute; z-index: 2; right: 28px; bottom: 30px; color: #cfd5db; font-family: var(--head); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; transition: opacity .4s; }
+
+  /* Sections */
+  section { padding: 104px 0; scroll-margin-top: var(--hh); }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 56px; flex-wrap: wrap; }
+  .section-head h2 { font-size: clamp(40px, 5vw, 64px); font-weight: 800; margin-top: 14px; }
+  .section-head p { max-width: 430px; color: var(--muted); margin: 0; }
+
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--paper-2); border: 2px solid var(--paper-2); border-radius: 10px; overflow: hidden; }
+  .service { background: var(--paper); padding: 34px 28px 30px; transition: background .25s, color .25s; }
+  .service:hover { background: var(--ink); color: #fff; }
+  .service:hover p { color: #b9c1c9; }
+  .service .icon { width: 54px; height: 54px; border-radius: var(--radius); background: rgba(255,90,31,.12); color: var(--orange); display: grid; place-items: center; margin-bottom: 22px; }
+  .service .icon svg { width: 30px; height: 30px; }
+  .service h3 { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+  .service p { margin: 0; color: var(--muted); font-size: 16px; transition: color .25s; }
+
+  /* Why */
+  .why { background: var(--ink); color: #fff; }
+  .why .section-head p { color: #9aa4ae; }
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .why-card { border: 1px solid var(--line); border-radius: 10px; padding: 36px 30px; background: var(--ink-2); }
+  .why-card .num { font-family: var(--head); font-weight: 800; font-size: 64px; color: transparent; -webkit-text-stroke: 1.5px var(--orange); line-height: 1; }
+  .why-card h3 { font-size: 28px; margin: 18px 0 10px; }
+  .why-card p { color: #b9c1c9; margin: 0; }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; }
+  .step { padding: 0 26px 0 0; position: relative; }
+  .step::before { counter-increment: s; content: "0" counter(s); font-family: var(--head); font-weight: 800; font-size: 20px; color: #fff; background: var(--orange); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1; }
+  .step::after { content: ""; position: absolute; top: 26px; left: 52px; right: 0; height: 2px; background: repeating-linear-gradient(90deg, var(--orange) 0 8px, transparent 8px 16px); }
+  .step:last-child::after { display: none; }
+  .step h3 { font-size: 26px; margin: 24px 0 8px; }
+  .step p { color: var(--muted); margin: 0; font-size: 16px; }
+
+  /* Booking */
+  .booking { background: var(--paper-2); }
+  .booking .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
+  .booking h2 { font-size: clamp(40px, 5vw, 64px); font-weight: 800; margin: 14px 0 20px; }
+  .booking .intro p { color: var(--muted); }
+  .contact-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 18px; }
+  .contact-list li { display: flex; gap: 16px; align-items: flex-start; }
+  .contact-list .ci { width: 46px; height: 46px; background: var(--ink); color: var(--orange); border-radius: var(--radius); display: grid; place-items: center; flex: none; }
+  .contact-list .ci svg { width: 22px; height: 22px; }
+  .contact-list b { display: block; font-family: var(--head); text-transform: uppercase; letter-spacing: .08em; font-size: 15px; color: var(--muted); }
+  .contact-list a { text-decoration: none; font-weight: 600; font-size: 19px; }
+  form.book { background: #fff; border-radius: 10px; padding: 40px; box-shadow: 0 20px 50px rgba(17,22,27,.08); display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  form.book h3 { grid-column: 1 / -1; font-size: 32px; }
+  .field { display: grid; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label { font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .field input, .field select, .field textarea { font: inherit; font-size: 16px; padding: 13px 14px; border: 1.5px solid #d8d2c4; border-radius: var(--radius); background: var(--paper); color: var(--text); width: 100%; transition: border-color .2s, background .2s; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--orange); background: #fff; }
+  .field textarea { min-height: 110px; resize: vertical; }
+  form.book .btn { grid-column: 1 / -1; width: 100%; }
+  .form-note { grid-column: 1 / -1; font-size: 14px; color: var(--muted); margin: 0; text-align: center; }
+  .form-success { display: none; grid-column: 1 / -1; background: #e8f6ee; color: #14673a; border-radius: var(--radius); padding: 16px; font-weight: 600; }
+
+  /* Location */
+  .location .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0; border-radius: 10px; overflow: hidden; background: var(--ink); color: #fff; }
+  .loc-info { padding: 52px 46px; }
+  .loc-info h2 { font-size: 52px; font-weight: 800; margin: 14px 0 22px; }
+  .loc-info address { font-style: normal; font-size: 20px; color: #cfd5db; margin-bottom: 30px; }
+  .hours { width: 100%; border-collapse: collapse; margin-bottom: 32px; }
+  .hours td { padding: 10px 0; border-bottom: 1px solid var(--line); color: #cfd5db; }
+  .hours td:last-child { text-align: right; font-weight: 600; color: #fff; }
+  .hours tr.today td { color: var(--orange); }
+  .map iframe { width: 100%; height: 100%; min-height: 460px; border: 0; filter: grayscale(.35) contrast(1.05); }
+
+  /* Footer */
+  footer { background: var(--ink); color: #9aa4ae; padding: 70px 0 30px; margin-top: 104px; }
+  .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 46px; border-bottom: 1px solid var(--line); }
+  footer h4 { font-family: var(--head); font-size: 18px; letter-spacing: .1em; text-transform: uppercase; color: #fff; margin: 0 0 16px; }
+  footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  footer a { text-decoration: none; transition: color .2s; }
+  footer a:hover { color: var(--orange); }
+  footer .logo { margin-bottom: 16px; color: #fff; }
+  .foot-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 26px; font-size: 14px; flex-wrap: wrap; }
+
+  /* Mobile call bar */
+  .call-bar { display: none; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .strip-track { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ===== Starbucks-style theme: house green, mint, cream, gold; pill buttons; sentence-case type ===== */
+  h1, h2, h3 { text-transform: none; letter-spacing: -0.02em; line-height: 1.1; }
+  .eyebrow { font-size: 13px; letter-spacing: .14em; }
+  .eyebrow::before { height: 2px; border-radius: 2px; }
+  .why .eyebrow, .location .eyebrow, .scrolly .eyebrow { color: var(--gold); }
+  .why .eyebrow::before, .location .eyebrow::before, .scrolly .eyebrow::before { background: var(--gold); }
+
+  .btn { border-radius: 50px; text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; padding: 13px 26px; }
+  .btn:hover { transform: none; }
+  .btn:active { transform: scale(.95); }
+
+  .topbar { background: var(--ink); }
+  header.site { background: #fff; color: var(--ink); border-bottom: 0; box-shadow: 0 1px 3px rgba(0,0,0,.1), 0 2px 2px rgba(0,0,0,.06), 0 0 2px rgba(0,0,0,.07); }
+  nav.main a { text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; color: rgba(0,0,0,.87); }
+  nav.main a:hover { color: var(--orange); }
+  nav.main .btn { color: #fff; font-size: 15px; padding: 9px 20px; }
+  nav.main .btn:hover { color: #fff; }
+  .menu-toggle { color: var(--ink); }
+  .logo-mark { color: #fff; border-radius: 50%; background: var(--orange); box-shadow: inset 0 0 0 3px #fff, 0 0 0 2px var(--orange); }
+  .logo { gap: 20px; }
+  .logo-mark { width: 112px; height: 112px; box-shadow: inset 0 0 0 5px #fff, 0 0 0 3px var(--orange); }
+  .logo-mark svg { width: 60px; height: 60px; }
+  .logo-text { text-transform: none; font-size: 72px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+  .logo-text small { color: var(--orange); font-size: 28px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-top: 6px; }
+  @media (max-width: 820px) {
+    :root { --hh: 100px; }
+    .logo { gap: 12px; }
+    .logo-mark { width: 72px; height: 72px; box-shadow: inset 0 0 0 4px #fff, 0 0 0 2px var(--orange); }
+    .logo-mark svg { width: 38px; height: 38px; }
+    .logo-text { font-size: 46px; }
+    .logo-text small { font-size: 17px; margin-top: 4px; }
+  }
+  @media (max-width: 400px) {
+    .logo-mark { width: 60px; height: 60px; }
+    .logo-text { font-size: 38px; }
+    .logo-text small { font-size: 14px; }
+  }
+
+  .hero { background: var(--paper-2); color: var(--ink); }
+  .hero::before { display: none; }
+  .hero p.lead { color: #3b4f48; }
+  .hero .btn-ghost { border-color: var(--ink); color: var(--ink); }
+  .hero .btn-ghost:hover { background: rgba(30,57,50,.06); }
+  .hero-meta { border-top-color: rgba(30,57,50,.15); }
+  .hero-meta div { color: var(--ink); }
+  .ticket { background: #fff; border-radius: 16px; transform: none; box-shadow: 0 0 .5px rgba(0,0,0,.14), 0 14px 36px rgba(30,57,50,.18); }
+  .ticket::before { background: var(--gold); opacity: .6; }
+  .ticket-head { border-bottom-color: #e3e3e3; }
+  .ticket li { border-bottom-color: #efefef; }
+  .ticket-foot { border-radius: 50px; padding: 13px 22px; text-transform: none; letter-spacing: 0; }
+  .ticket-foot b { color: var(--gold); }
+
+  .strip { background: var(--ink); }
+  .strip-track span { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 20px; }
+  .strip-track span::after { color: var(--gold); opacity: 1; }
+
+  .services-grid { gap: 20px; background: none; border: 0; overflow: visible; border-radius: 0; }
+  .service { background: #fff; border-radius: 12px; box-shadow: 0 0 .5px rgba(0,0,0,.14), 0 1px 1px rgba(0,0,0,.24); }
+  .service .icon { border-radius: 50%; background: rgba(0,117,74,.1); }
+  .service:hover .icon { background: rgba(203,162,88,.18); color: var(--gold); }
+  .service h3 { font-size: 22px; }
+
+  .why .section-head p, .why-card p { color: #c5d5cf; }
+  .why-card { background: var(--ink-2); border: 0; border-radius: 16px; }
+  .why-card .num { -webkit-text-stroke: 1.5px var(--gold); }
+
+  .booking { background: #fff; }
+  .contact-list .ci { background: var(--orange); color: #fff; border-radius: 50%; }
+  .contact-list b { text-transform: none; letter-spacing: 0; font-size: 14px; }
+  form.book { background: var(--paper); border-radius: 16px; box-shadow: none; }
+  .field input, .field select, .field textarea { background: #fff; border-radius: 8px; border-color: #d6d6d6; }
+  .field label { text-transform: none; letter-spacing: 0; font-size: 14px; color: #3b4f48; }
+
+  .location .wrap { border-radius: 16px; }
+  .hours tr.today td { color: var(--gold); }
+
+  .scrolly-bar i { background: var(--gold); }
+  .cap b { text-transform: none; letter-spacing: -0.02em; }
+  .cap b span { color: var(--gold); }
+  .scroll-hint { text-transform: none; letter-spacing: 0; }
+
+  footer h4 { text-transform: none; letter-spacing: 0; }
+  footer a:hover { color: var(--gold); }
+  footer .logo-text { color: #fff; }
+  footer .logo-text small { color: var(--gold); }
+  .call-bar a { text-transform: none; letter-spacing: 0; }
+
+  /* Responsive */
+  @media (max-width: 1020px) {
+    .hero .wrap { grid-template-columns: 1fr; padding: 72px 0 90px; }
+    .ticket { max-width: 480px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+    .step:nth-child(2)::after { display: none; }
+    .booking .wrap, .location .wrap { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 820px) {
+    .menu-toggle { display: block; }
+    nav.main { position: absolute; inset: 100% 0 auto 0; background: #fff; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 20px 24px; border-bottom: 1px solid var(--line); transform: translateY(calc(-100% - var(--hh) - 80px)); transition: transform .3s; z-index: -1; }
+    nav.main.open { transform: none; }
+    nav.main a { padding: 14px 0; border-bottom: 1px solid #e7e7e7; }
+    nav.main .btn { margin-top: 16px; border: 0; }
+    .topbar .hide-sm { display: none; }
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; padding-bottom: 64px; }
+    section { padding: 76px 0; }
+    .services-grid, .steps { grid-template-columns: 1fr; }
+    .step::after { display: none; }
+    form.book { grid-template-columns: 1fr; padding: 26px; }
+    .loc-info { padding: 40px 26px; }
+    .loc-info h2 { font-size: 42px; }
+    .foot-grid { grid-template-columns: 1fr; }
+    footer { margin-top: 76px; }
+    .scroll-hint { display: none; }
+    .call-bar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; }
+    .call-bar a { padding: 18px; text-align: center; font-family: var(--head); font-weight: 700; text-decoration: none; color: #fff; background: var(--ink); }
+    .call-bar a:first-child { background: var(--orange); }
+  }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-oil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7S6 9.3 6 14a6 6 0 0 0 12 0c0-4.7-6-11.3-6-11.3z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M5.5 5.5a9 9 0 0 1 4-2.2M18.5 18.5a9 9 0 0 1-4 2.2"/></symbol>
+  <symbol id="i-engine" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h2V8h3V6h6v2h2l2 3h2v5h-2l-2 3H9l-3-3H4z"/><path d="M2 11v4"/></symbol>
+  <symbol id="i-tire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1 19.1 4.9"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="12" rx="2"/><path d="M6 4v3M16 4v3M6 13h4M14 11v4M12 13h4"/></symbol>
+  <symbol id="i-susp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3M12 19v3"/><path d="M8 5h8M8 19h8"/><path d="M8 7.5 16 9.5 8 11.5 16 13.5 8 15.5 16 17"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14 16 9"/><path d="M3.3 18a10 10 0 1 1 17.4 0"/><circle cx="12" cy="14" r="1.5"/></symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="hide-sm">2615 Evarts St NE, Washington, DC 20018</span>
+    <span>Call us: <a href="#" data-phone-link><span data-phone></span></a></span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Smart Auto Repair home">
+      <span class="logo-mark"><svg><use href="#i-wrench"/></svg></span>
+      <span class="logo-text">Smart<small>Auto Repair</small></span>
+    </a>
+    <nav class="main" id="nav">
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#process">How It Works</a>
+      <a href="#location">Location</a>
+      <a href="#book" class="btn btn-primary">Book Service</a>
+    </nav>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Northeast DC Auto Repair</span>
+        <h1>Smart repairs.<br><span>Straight answers.</span></h1>
+        <p class="lead">From oil changes to engine diagnostics, Smart Auto Repair keeps your car safe and running right, with clear estimates and no work done until you approve it.</p>
+        <div class="hero-ctas">
+          <a href="#book" class="btn btn-primary">Book an Appointment <svg><use href="#i-arrow"/></svg></a>
+          <a href="#" class="btn btn-ghost" data-phone-link><svg><use href="#i-phone"/></svg> Call Now</a>
+        </div>
+        <div class="hero-meta">
+          <div><svg><use href="#i-pin"/></svg> 2615 Evarts St NE</div>
+          <div><svg><use href="#i-clock"/></svg> <span id="open-status">Mon–Sat</span></div>
+        </div>
+      </div>
+
+      <div class="ticket reveal" aria-label="Example repair order">
+        <div class="ticket-head">
+          <h3>Repair Order</h3>
+          <span>#2615</span>
+        </div>
+        <ul>
+          <li><span class="check"><svg><use href="#i-check"/></svg></span> Vehicle check-in <em>8:02 AM</em></li>
+          <li><span class="check"><svg><use href="#i-check"/></svg></span> Full inspection <em>8:40 AM</em></li>
+          <li><span class="check"><svg><use href="#i-check"/></svg></span> Estimate sent to you <em>9:15 AM</em></li>
+          <li><span class="check"><svg><use href="#i-check"/></svg></span> Approved by you <em>9:21 AM</em></li>
+          <li><span class="check pending"></span> Repair in progress <em>Bay 2</em></li>
+        </ul>
+        <div class="ticket-foot">Status <b>On track</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>Brakes</span><span>Oil Changes</span><span>Check Engine Light</span><span>Tires &amp; Alignment</span><span>AC &amp; Heat</span><span>Batteries</span><span>Suspension</span><span>All Makes &amp; Models</span>
+      <span>Brakes</span><span>Oil Changes</span><span>Check Engine Light</span><span>Tires &amp; Alignment</span><span>AC &amp; Heat</span><span>Batteries</span><span>Suspension</span><span>All Makes &amp; Models</span>
+    </div>
+  </div>
+
+  <!-- Video that plays as you scroll -->
+  <section class="scrolly" id="tour" aria-label="Inside Smart Auto Repair">
+    <div class="scrolly-sticky">
+      <video id="scrub" src="assets/hero.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <div class="scrolly-top"><div class="wrap">
+        <span class="eyebrow">Inside the shop</span>
+        <h2>See how we work</h2>
+      </div></div>
+      <div class="scrolly-caps"><div class="wrap">
+        <div class="cap"><b>01 <span>Inspect</span></b><p>Every car gets a careful look so we find the real problem, not a guess.</p></div>
+        <div class="cap"><b>02 <span>Diagnose</span></b><p>Modern scan tools and experienced hands pinpoint what's wrong.</p></div>
+        <div class="cap"><b>03 <span>Repair</span></b><p>Quality parts, installed right, only after you approve the work.</p></div>
+        <div class="cap"><b>04 <span>Drive away</span></b><p>Road tested and ready. Back to your day with confidence.</p></div>
+      </div></div>
+      <div class="scrolly-bar"><i id="scrolly-progress"></i></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">What we fix</span>
+          <h2>Our Services</h2>
+        </div>
+        <p>Domestic, Asian and European vehicles. If it has four wheels and a check engine light, bring it in.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service"><div class="icon"><svg><use href="#i-oil"/></svg></div><h3>Oil &amp; Fluids</h3><p>Conventional and synthetic oil changes, filters and fluid top-offs.</p></div>
+        <div class="service"><div class="icon"><svg><use href="#i-brake"/></svg></div><h3>Brakes</h3><p>Pads, rotors, calipers and brake lines. Stop squealing, start stopping.</p></div>
+        <div class="service"><div class="icon"><svg><use href="#i-gauge"/></svg></div><h3>Diagnostics</h3><p>Check engine light, warning codes and drivability problems, found fast.</p></div>
+        <div class="service"><div class="icon"><svg><use href="#i-engine"/></svg></div><h3>Engine Repair</h3><p>Tune-ups, belts, hoses, timing, cooling systems and more.</p></div>
+        <div class="service"><div class="icon"><svg><use href="#i-tire"/></svg></div><h3>Tires &amp; Alignment</h3><p>Mounting, balancing, rotation, flat repair and wheel alignment.</p></div>
+        <div class="service"><div class="icon"><svg><use href="#i-snow"/></svg></div><h3>AC &amp; Heating</h3><p>AC recharge, leak checks, heater cores and blower motors.</p></div>
+        <div class="service"><div class="icon"><svg><use href="#i-susp"/></svg></div><h3>Suspension</h3><p>Shocks, struts, ball joints and steering for a smooth, safe ride.</p></div>
+        <div class="service"><div class="icon"><svg><use href="#i-battery"/></svg></div><h3>Electrical</h3><p>Batteries, alternators, starters, lights and wiring issues.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Why Smart</span>
+          <h2>Repairs you can trust</h2>
+        </div>
+        <p>We treat every car like it belongs to family, and every customer like a neighbor. Because in Northeast DC, you probably are.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal"><div class="num">01</div><h3>Honest Estimates</h3><p>You get a clear, itemized estimate before any work begins. No surprise charges at pickup.</p></div>
+        <div class="why-card reveal"><div class="num">02</div><h3>You Approve First</h3><p>We explain what's urgent, what can wait and why, then wait for your OK.</p></div>
+        <div class="why-card reveal"><div class="num">03</div><h3>Done Right</h3><p>Quality parts, careful work and a road test before your car goes home.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">How it works</span>
+          <h2>Four simple steps</h2>
+        </div>
+        <p>Getting your car fixed shouldn't be stressful. Here's what to expect when you come in.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><h3>Book</h3><p>Request a time online or give us a call. Walk-ins welcome when we have room.</p></div>
+        <div class="step"><h3>Inspect</h3><p>Our technicians check your vehicle and find the real cause of the problem.</p></div>
+        <div class="step"><h3>Approve</h3><p>We walk you through the estimate. Nothing happens until you say go.</p></div>
+        <div class="step"><h3>Drive</h3><p>We finish the work, road test it and get you back on the road.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="booking" id="book">
+    <div class="wrap">
+      <div class="intro reveal">
+        <span class="eyebrow">Book service</span>
+        <h2>Schedule your visit</h2>
+        <p>Tell us about your car and what's going on. We'll get back to you to confirm a time. Need help right away? Give us a call.</p>
+        <ul class="contact-list">
+          <li><span class="ci"><svg><use href="#i-phone"/></svg></span><div><b>Phone</b><a href="#" data-phone-link><span data-phone></span></a></div></li>
+          <li><span class="ci"><svg><use href="#i-mail"/></svg></span><div><b>Email</b><a href="#" data-email-link><span data-email></span></a></div></li>
+          <li><span class="ci"><svg><use href="#i-pin"/></svg></span><div><b>Address</b><a href="https://www.google.com/maps/dir/?api=1&destination=2615+Evarts+St+NE+Washington+DC+20018" target="_blank" rel="noopener">2615 Evarts St NE<br>Washington, DC 20018</a></div></li>
+        </ul>
+      </div>
+
+      <form class="book reveal" id="book-form" novalidate>
+        <h3>Request an appointment</h3>
+        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="field full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="field full"><label for="f-car">Vehicle (year, make, model)</label><input id="f-car" name="vehicle" placeholder="e.g. 2016 Toyota Camry" required></div>
+        <div class="field"><label for="f-service">Service needed</label>
+          <select id="f-service" name="service">
+            <option>Oil change / maintenance</option>
+            <option>Brakes</option>
+            <option>Check engine light / diagnostics</option>
+            <option>Engine repair</option>
+            <option>Tires &amp; alignment</option>
+            <option>AC &amp; heating</option>
+            <option>Suspension &amp; steering</option>
+            <option>Battery &amp; electrical</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date"></div>
+        <div class="field full"><label for="f-msg">What's going on?</label><textarea id="f-msg" name="message" placeholder="Noises, warning lights, when it started..."></textarea></div>
+        <button type="submit" class="btn btn-primary">Send Request <svg><use href="#i-arrow"/></svg></button>
+        <div class="form-success" id="form-success" role="status"></div>
+        <p class="form-note">We'll call or email you to confirm your appointment time.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="location" id="location" style="padding-bottom:0">
+    <div class="wrap reveal">
+      <div class="loc-info">
+        <span class="eyebrow">Visit the shop</span>
+        <h2>Find us</h2>
+        <address>2615 Evarts St NE<br>Washington, DC 20018</address>
+        <table class="hours" id="hours">
+          <tr data-days="1"><td>Monday</td><td>8:00 AM – 6:00 PM</td></tr>
+          <tr data-days="2"><td>Tuesday</td><td>8:00 AM – 6:00 PM</td></tr>
+          <tr data-days="3"><td>Wednesday</td><td>8:00 AM – 6:00 PM</td></tr>
+          <tr data-days="4"><td>Thursday</td><td>8:00 AM – 6:00 PM</td></tr>
+          <tr data-days="5"><td>Friday</td><td>8:00 AM – 6:00 PM</td></tr>
+          <tr data-days="6"><td>Saturday</td><td>9:00 AM – 3:00 PM</td></tr>
+          <tr data-days="0"><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=2615+Evarts+St+NE+Washington+DC+20018" target="_blank" rel="noopener">Get Directions <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="map">
+        <iframe title="Map to Smart Auto Repair" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=2615+Evarts+St+NE,+Washington,+DC+20018&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark"><svg><use href="#i-wrench"/></svg></span><span class="logo-text">Smart<small>Auto Repair</small></span></a>
+        <p>Honest, reliable car repair for Northeast DC and the neighborhoods around it.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="#services">Brakes</a></li><li><a href="#services">Oil Changes</a></li><li><a href="#services">Diagnostics</a></li><li><a href="#services">Tires &amp; Alignment</a></li></ul>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="#why">Why Us</a></li><li><a href="#process">How It Works</a></li><li><a href="#book">Book Service</a></li><li><a href="#location">Location</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li>2615 Evarts St NE<br>Washington, DC 20018</li><li><a href="#" data-phone-link><span data-phone></span></a></li><li><a href="#" data-email-link><span data-email></span></a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Smart Auto Repair. All rights reserved.</span>
+      <span>Washington, DC</span>
+    </div>
+  </div>
+</footer>
+
+<div class="call-bar">
+  <a href="#" data-phone-link>Call Now</a>
+  <a href="#book">Book Online</a>
+</div>
+
+<script>
+  /* ===== EDIT YOUR SHOP DETAILS HERE ===== */
+  const SHOP = {
+    phone: "(202) 555-0100",          // replace with the shop's real phone number
+    email: "info@example.com",        // replace with the shop's real email
+    // Opening hours used for the "Open now" badge: [day 0=Sun..6=Sat]: [openHour, closeHour] (24h)
+    hours: { 0: null, 1: [8, 18], 2: [8, 18], 3: [8, 18], 4: [8, 18], 5: [8, 18], 6: [9, 15] }
+  };
+  /* ======================================= */
+
+  const tel = "tel:" + SHOP.phone.replace(/[^\d+]/g, "");
+  document.querySelectorAll("[data-phone]").forEach(el => el.textContent = SHOP.phone);
+  document.querySelectorAll("[data-phone-link]").forEach(el => el.href = tel);
+  document.querySelectorAll("[data-email]").forEach(el => el.textContent = SHOP.email);
+  document.querySelectorAll("[data-email-link]").forEach(el => el.href = "mailto:" + SHOP.email);
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Open-now status (shop time = America/New_York)
+  (function () {
+    const now = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+    const day = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+    const today = SHOP.hours[day];
+    const row = document.querySelector(`#hours tr[data-days="${day}"]`);
+    if (row) row.classList.add("today");
+    const status = document.getElementById("open-status");
+    const fmt = n => { const hr = Math.floor(n) % 12 || 12; return hr + (n >= 12 ? " PM" : " AM"); };
+    if (today && h >= today[0] && h < today[1]) status.textContent = "Open now · until " + fmt(today[1]);
+    else status.textContent = "Closed now · Mon–Fri 8–6, Sat 9–3";
+  })();
+
+  // Mobile menu
+  const toggle = document.querySelector(".menu-toggle"), nav = document.getElementById("nav");
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); }));
+
+  // Earliest bookable date = today
+  document.getElementById("f-date").min = new Date().toISOString().split("T")[0];
+
+  // Booking form: opens the visitor's email app with the request filled in.
+  // To receive requests without email apps, connect a form service (e.g. Formspree) and POST here instead.
+  document.getElementById("book-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target;
+    const missing = [...f.querySelectorAll("[required]")].filter(i => !i.value.trim());
+    f.querySelectorAll("input, select, textarea").forEach(i => i.style.borderColor = "");
+    if (missing.length) { missing.forEach(i => i.style.borderColor = "#d93025"); missing[0].focus(); return; }
+    const d = Object.fromEntries(new FormData(f));
+    const body = `Name: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nVehicle: ${d.vehicle}\nService: ${d.service}\nPreferred date: ${d.date || "Flexible"}\n\n${d.message}`;
+    window.location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent("Appointment request – " + d.vehicle)}&body=${encodeURIComponent(body)}`;
+    const ok = document.getElementById("form-success");
+    ok.textContent = `Thanks, ${d.name.split(" ")[0]}! Your request is ready to send. We'll confirm your appointment shortly.`;
+    ok.style.display = "block";
+  });
+
+  // Video section: plays on its own and loops like a GIF (pauses when off screen)
+  (function () {
+    const section = document.getElementById("tour");
+    const video = document.getElementById("scrub");
+    const bar = document.getElementById("scrolly-progress");
+    const caps = [...section.querySelectorAll(".cap")];
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let inView = false, looping = false;
+    if (calm) { video.removeAttribute("autoplay"); video.pause(); }
+
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView) { if (!calm) video.play().catch(() => {}); if (!looping) { looping = true; requestAnimationFrame(frame); } }
+      else video.pause();
+    }, { threshold: 0.15 }).observe(section);
+
+    // Captions and progress bar follow the video
+    function frame() {
+      if (video.duration) {
+        const p = video.currentTime / video.duration;
+        bar.style.width = (p * 100) + "%";
+        const idx = Math.min(caps.length - 1, Math.floor(p * caps.length));
+        caps.forEach((c, i) => c.classList.toggle("on", i === idx));
+      }
+      if (inView) requestAnimationFrame(frame); else looping = false;
+    }
+  })();
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
