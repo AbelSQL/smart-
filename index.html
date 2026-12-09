@@ -14,7 +14,7 @@
   "@context": "https://schema.org",
   "@type": "AutoRepair",
   "name": "Smart Auto Repair",
-  "telephone": "+1-202-555-0100",
+  "telephone": "+1-202-423-8062",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "2615 Evarts St NE",
@@ -54,7 +54,6 @@
   h1, h2, h3 { font-family: var(--head); text-transform: uppercase; line-height: 1; margin: 0; letter-spacing: .01em; }
   .wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
   .eyebrow { font-family: var(--head); font-weight: 700; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); display: inline-flex; align-items: center; gap: 10px; }
-  .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--orange); }
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--head); font-weight: 700; font-size: 19px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 14px 26px; border-radius: var(--radius); border: 2px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; }
@@ -86,8 +85,8 @@
   /* Hero */
   .hero { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
   .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%); opacity: .5; }
-  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; padding: 96px 0 110px; }
-  .hero h1 { font-size: clamp(52px, 7.4vw, 96px); font-weight: 800; margin: 0 0 22px; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; padding: 96px 0 110px; }
+  .hero h1 { font-size: clamp(52px, 7.4vw, 96px); font-weight: 800; margin: 0 0 22px; text-wrap: balance; }
   .hero h1 span { color: var(--orange); }
   .hero p.lead { font-size: 20px; color: #b9c1c9; max-width: 540px; margin: 0 0 34px; }
   .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -183,7 +182,6 @@
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: s; }
   .step { padding: 0 26px 0 0; position: relative; }
   .step::before { counter-increment: s; content: "0" counter(s); font-family: var(--head); font-weight: 800; font-size: 20px; color: #fff; background: var(--orange); width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; position: relative; z-index: 1; }
-  .step::after { content: ""; position: absolute; top: 26px; left: 52px; right: 0; height: 2px; background: repeating-linear-gradient(90deg, var(--orange) 0 8px, transparent 8px 16px); }
   .step:last-child::after { display: none; }
   .step h3 { font-size: 26px; margin: 24px 0 8px; }
   .step p { color: var(--muted); margin: 0; font-size: 16px; }
@@ -209,6 +207,9 @@
   .field textarea { min-height: 110px; resize: vertical; }
   form.book .btn { grid-column: 1 / -1; width: 100%; }
   .form-note { grid-column: 1 / -1; font-size: 14px; color: var(--muted); margin: 0; text-align: center; }
+  .call-big { margin-top: 30px; font-size: 19px; padding: 16px 32px; }
+  #call .wrap { align-items: center; }
+  #call .contact-list { margin: 0; gap: 26px; }
   .form-success { display: none; grid-column: 1 / -1; background: #e8f6ee; color: #14673a; border-radius: var(--radius); padding: 16px; font-weight: 600; }
 
   /* Location */
@@ -247,9 +248,7 @@
   /* ===== Starbucks-style theme: house green, mint, cream, gold; pill buttons; sentence-case type ===== */
   h1, h2, h3 { text-transform: none; letter-spacing: -0.02em; line-height: 1.1; }
   .eyebrow { font-size: 13px; letter-spacing: .14em; }
-  .eyebrow::before { height: 2px; border-radius: 2px; }
   .why .eyebrow, .location .eyebrow, .scrolly .eyebrow { color: var(--gold); }
-  .why .eyebrow::before, .location .eyebrow::before, .scrolly .eyebrow::before { background: var(--gold); }
 
   .btn { border-radius: 50px; text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; padding: 13px 26px; }
   .btn:hover { transform: none; }
@@ -337,7 +336,6 @@
     .services-grid { grid-template-columns: repeat(2, 1fr); }
     .why-grid { grid-template-columns: 1fr; }
     .steps { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
-    .step:nth-child(2)::after { display: none; }
     .booking .wrap, .location .wrap { grid-template-columns: 1fr; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
   }
@@ -353,13 +351,12 @@
     body { font-size: 16px; padding-bottom: 64px; }
     section { padding: 76px 0; }
     .services-grid, .steps { grid-template-columns: 1fr; }
-    .step::after { display: none; }
     form.book { grid-template-columns: 1fr; padding: 26px; }
     .loc-info { padding: 40px 26px; }
     .loc-info h2 { font-size: 42px; }
     .foot-grid { grid-template-columns: 1fr; }
     footer { margin-top: 76px; }
-    .call-bar { display: grid; grid-template-columns: 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; }
+    .call-bar { display: grid; grid-template-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; }
     .call-bar a { padding: 18px; text-align: center; font-family: var(--head); font-weight: 700; text-decoration: none; color: #fff; background: var(--ink); }
     .call-bar a:first-child { background: var(--orange); }
   }
@@ -412,7 +409,7 @@
       <a href="#why">Why Us</a>
       <a href="#process">How It Works</a>
       <a href="#location">Location</a>
-      <a href="#book" class="btn btn-primary">Book Service</a>
+      <a href="#" class="btn btn-primary" data-phone-link>Call Now</a>
     </nav>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -425,11 +422,10 @@
   <section class="hero" style="padding:0">
     <div class="wrap">
       <div>
-        <h1>Smart repairs.<br><span>Straight answers.</span></h1>
+        <h1>Smart repairs.<br><span>We’ve got the cure for your&nbsp;car.</span></h1>
         <p class="lead">From oil changes to engine diagnostics, Smart Auto Repair keeps your car safe and running right, with clear estimates and no work done until you approve it.</p>
         <div class="hero-ctas">
-          <a href="#book" class="btn btn-primary">Book an Appointment <svg><use href="#i-arrow"/></svg></a>
-          <a href="#" class="btn btn-ghost" data-phone-link><svg><use href="#i-phone"/></svg> Call Now</a>
+          <a href="#" class="btn btn-primary" data-phone-link><svg><use href="#i-phone"/></svg> Call Now · <span data-phone></span></a>
         </div>
         <div class="hero-meta">
           <div><svg><use href="#i-pin"/></svg> 2615 Evarts St NE</div>
@@ -437,20 +433,6 @@
         </div>
       </div>
 
-      <div class="ticket reveal" aria-label="Example repair order">
-        <div class="ticket-head">
-          <h3>Repair Order</h3>
-          <span>#2615</span>
-        </div>
-        <ul>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span> Vehicle check-in <em>8:02 AM</em></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span> Full inspection <em>8:40 AM</em></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span> Estimate sent to you <em>9:15 AM</em></li>
-          <li><span class="check"><svg><use href="#i-check"/></svg></span> Approved by you <em>9:21 AM</em></li>
-          <li><span class="check pending"></span> Repair in progress <em>Bay 2</em></li>
-        </ul>
-        <div class="ticket-foot">Status <b>On track</b></div>
-      </div>
     </div>
   </section>
 
@@ -531,7 +513,7 @@
         <p>Getting your car fixed shouldn't be stressful. Here's what to expect when you come in.</p>
       </div>
       <div class="steps reveal">
-        <div class="step"><h3>Book</h3><p>Request a time online or give us a call. Walk-ins welcome when we have room.</p></div>
+        <div class="step"><h3>Call</h3><p>Give us a call to set up a time. Walk-ins welcome when we have room.</p></div>
         <div class="step"><h3>Inspect</h3><p>Our technicians check your vehicle and find the real cause of the problem.</p></div>
         <div class="step"><h3>Approve</h3><p>We walk you through the estimate. Nothing happens until you say go.</p></div>
         <div class="step"><h3>Drive</h3><p>We finish the work, road test it and get you back on the road.</p></div>
@@ -539,45 +521,21 @@
     </div>
   </section>
 
-  <!-- Booking -->
-  <section class="booking" id="book">
+  <!-- Call -->
+  <section class="booking" id="call">
     <div class="wrap">
       <div class="intro reveal">
-        <span class="eyebrow">Book service</span>
-        <h2>Schedule your visit</h2>
-        <p>Tell us about your car and what's going on. We'll get back to you to confirm a time. Need help right away? Give us a call.</p>
-        <ul class="contact-list">
-          <li><span class="ci"><svg><use href="#i-phone"/></svg></span><div><b>Phone</b><a href="#" data-phone-link><span data-phone></span></a></div></li>
-          <li><span class="ci"><svg><use href="#i-mail"/></svg></span><div><b>Email</b><a href="#" data-email-link><span data-email></span></a></div></li>
-          <li><span class="ci"><svg><use href="#i-pin"/></svg></span><div><b>Address</b><a href="https://www.google.com/maps/dir/?api=1&destination=2615+Evarts+St+NE+Washington+DC+20018" target="_blank" rel="noopener">2615 Evarts St NE<br>Washington, DC 20018</a></div></li>
-        </ul>
+        <span class="eyebrow">Call us</span>
+        <h2>Call to schedule your visit</h2>
+        <p>Tell us about your car and what's going on, and we'll find a time that works for you. Walk-ins welcome when we have room.</p>
+        <a href="#" class="btn btn-primary call-big" data-phone-link><svg><use href="#i-phone"/></svg> Call Now · <span data-phone></span></a>
       </div>
-
-      <form class="book reveal" id="book-form" novalidate>
-        <h3>Request an appointment</h3>
-        <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" required autocomplete="name"></div>
-        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
-        <div class="field full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
-        <div class="field full"><label for="f-car">Vehicle (year, make, model)</label><input id="f-car" name="vehicle" placeholder="e.g. 2016 Toyota Camry" required></div>
-        <div class="field"><label for="f-service">Service needed</label>
-          <select id="f-service" name="service">
-            <option>Oil change / maintenance</option>
-            <option>Brakes</option>
-            <option>Check engine light / diagnostics</option>
-            <option>Engine repair</option>
-            <option>Tires &amp; alignment</option>
-            <option>AC &amp; heating</option>
-            <option>Suspension &amp; steering</option>
-            <option>Battery &amp; electrical</option>
-            <option>Something else</option>
-          </select>
-        </div>
-        <div class="field"><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date"></div>
-        <div class="field full"><label for="f-msg">What's going on?</label><textarea id="f-msg" name="message" placeholder="Noises, warning lights, when it started..."></textarea></div>
-        <button type="submit" class="btn btn-primary">Send Request <svg><use href="#i-arrow"/></svg></button>
-        <div class="form-success" id="form-success" role="status"></div>
-        <p class="form-note">We'll call or email you to confirm your appointment time.</p>
-      </form>
+      <ul class="contact-list reveal">
+        <li><span class="ci"><svg><use href="#i-phone"/></svg></span><div><b>Phone</b><a href="#" data-phone-link><span data-phone></span></a></div></li>
+        <li><span class="ci"><svg><use href="#i-mail"/></svg></span><div><b>Email</b><a href="#" data-email-link><span data-email></span></a></div></li>
+        <li><span class="ci"><svg><use href="#i-pin"/></svg></span><div><b>Address</b><a href="https://www.google.com/maps/dir/?api=1&destination=2615+Evarts+St+NE+Washington+DC+20018" target="_blank" rel="noopener">2615 Evarts St NE<br>Washington, DC 20018</a></div></li>
+        <li><span class="ci"><svg><use href="#i-clock"/></svg></span><div><b>Hours</b><a href="#location">Mon–Fri 8 AM–6 PM<br>Sat 9 AM–3 PM</a></div></li>
+      </ul>
     </div>
   </section>
 
@@ -620,7 +578,7 @@
       </div>
       <div>
         <h4>Shop</h4>
-        <ul><li><a href="#why">Why Us</a></li><li><a href="#process">How It Works</a></li><li><a href="#book">Book Service</a></li><li><a href="#location">Location</a></li></ul>
+        <ul><li><a href="#why">Why Us</a></li><li><a href="#process">How It Works</a></li><li><a href="#call">Call Us</a></li><li><a href="#location">Location</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
@@ -635,14 +593,13 @@
 </footer>
 
 <div class="call-bar">
-  <a href="#" data-phone-link>Call Now</a>
-  <a href="#book">Book Online</a>
+  <a href="#" data-phone-link>Call Now · <span data-phone></span></a>
 </div>
 
 <script>
   /* ===== EDIT YOUR SHOP DETAILS HERE ===== */
   const SHOP = {
-    phone: "(202) 555-0100",          // replace with the shop's real phone number
+    phone: "(202) 423-8062",
     email: "info@example.com",        // replace with the shop's real email
     // Opening hours used for the "Open now" badge: [day 0=Sun..6=Sat]: [openHour, closeHour] (24h)
     hours: { 0: null, 1: [8, 18], 2: [8, 18], 3: [8, 18], 4: [8, 18], 5: [8, 18], 6: [9, 15] }
@@ -676,25 +633,6 @@
     toggle.setAttribute("aria-expanded", open);
   });
   nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); }));
-
-  // Earliest bookable date = today
-  document.getElementById("f-date").min = new Date().toISOString().split("T")[0];
-
-  // Booking form: opens the visitor's email app with the request filled in.
-  // To receive requests without email apps, connect a form service (e.g. Formspree) and POST here instead.
-  document.getElementById("book-form").addEventListener("submit", e => {
-    e.preventDefault();
-    const f = e.target;
-    const missing = [...f.querySelectorAll("[required]")].filter(i => !i.value.trim());
-    f.querySelectorAll("input, select, textarea").forEach(i => i.style.borderColor = "");
-    if (missing.length) { missing.forEach(i => i.style.borderColor = "#d93025"); missing[0].focus(); return; }
-    const d = Object.fromEntries(new FormData(f));
-    const body = `Name: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nVehicle: ${d.vehicle}\nService: ${d.service}\nPreferred date: ${d.date || "Flexible"}\n\n${d.message}`;
-    window.location.href = `mailto:${SHOP.email}?subject=${encodeURIComponent("Appointment request – " + d.vehicle)}&body=${encodeURIComponent(body)}`;
-    const ok = document.getElementById("form-success");
-    ok.textContent = `Thanks, ${d.name.split(" ")[0]}! Your request is ready to send. We'll confirm your appointment shortly.`;
-    ok.style.display = "block";
-  });
 
   // Video section: plays on its own and loops like a GIF (pauses when off screen)
   (function () {
